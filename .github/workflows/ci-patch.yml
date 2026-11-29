@@ -8,7 +8,7 @@
 # Spec: docs/specs/dev-cycle-contract.md
 name: ci-patch
 
-"on":
+'on':
   push:
     branches: [dev, main]
   workflow_dispatch: {}
@@ -19,13 +19,13 @@ permissions:
 jobs:
   patch:
     runs-on: ubuntu-latest
-    timeout-minutes: 5    # hard budget cap (SH-014).
+    timeout-minutes: 5 # hard budget cap (SH-014).
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       # HRC is a Node/TS repo; `make ci-patch` (smoke → check) needs deps.
       - name: Setup Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7.1.0
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 18
 
@@ -39,7 +39,7 @@ jobs:
       # to `docker pull ghcr.io/<repo>:sha-<commit>` instead.
       - name: Download release artifacts from ci-branch
         continue-on-error: true
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: release-sha-${{ github.sha }}
           path: build/release/
@@ -49,7 +49,7 @@ jobs:
 
       - name: Upload ci-timing.json
         if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ci-timing-patch
           path: build/ci-timing.json

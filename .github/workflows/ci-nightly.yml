@@ -9,9 +9,9 @@
 # Spec: docs/specs/dev-cycle-contract.md
 name: ci-nightly
 
-"on":
+'on':
   schedule:
-    - cron: "30 2 * * *"    # 02:30 UTC
+    - cron: '30 2 * * *' # 02:30 UTC
   workflow_dispatch: {}
 
 permissions:
@@ -21,13 +21,13 @@ permissions:
 jobs:
   nightly:
     runs-on: ubuntu-latest
-    timeout-minutes: 120    # soft target; nightly is unbounded by contract.
+    timeout-minutes: 120 # soft target; nightly is unbounded by contract.
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       # HRC is a Node/TS repo; `make ci-nightly` runs tsc + eslint + prettier.
       - name: Setup Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7.1.0
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 18
 
@@ -39,7 +39,7 @@ jobs:
 
       - name: Upload ci-timing.json
         if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ci-timing-nightly
           path: build/ci-timing.json
