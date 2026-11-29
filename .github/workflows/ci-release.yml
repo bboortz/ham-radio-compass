@@ -25,6 +25,12 @@ jobs:
           ref: dev       # SH-029: ci-release promotes dev → main; must start on dev
           fetch-depth: 0
 
+      # ci-release-promote reads package.json version via `node -p`.
+      - name: Setup Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7.1.0
+        with:
+          node-version: 18
+
       - name: Configure git for FF-promote (SH-029)
         run: |
           git config user.name "github-actions[bot]"
