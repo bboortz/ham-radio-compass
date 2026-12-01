@@ -1,6 +1,6 @@
 {
   "name": "ham-radio-compass",
-  "version": "1.1.9",
+  "version": "1.1.10",
   "main": "index.ts",
   "type": "module",
   "scripts": {
