@@ -9,6 +9,7 @@
 
 .PHONY: build test test-affected smoke release-artifacts \
         prettier-check hook-commit hook-push check verify-changelog \
+        secret-scan-staged check-docs verify-traceability verify-index-status \
         ci-branch ci-patch ci-release ci-release-promote ci-nightly
 
 build:  ## tsc + lint (no bundled artifact — EAS owns the device builds)
@@ -30,8 +31,8 @@ prettier-check:  ## SH-042 — prettier format check (commit-stage step)
 # Budgets: hook-commit ~15 s, hook-push ~2 min. See shepherd
 # docs/plan/IDEAS-dev-workflow-contract-v3.md for the fleet mapping.
 # ---------------------------------------------------------------------------
-COMMIT_STEPS ?= prettier-check
-PUSH_STEPS   ?= check verify-changelog
+COMMIT_STEPS ?= prettier-check secret-scan-staged
+PUSH_STEPS   ?= check check-docs
 
 hook-commit: $(COMMIT_STEPS)
 hook-push:   $(PUSH_STEPS)
@@ -42,12 +43,24 @@ check:  ## alias for `npm run check` (tsc + eslint) — used by PUSH_STEPS
 verify-changelog:  ## SH-063 fleet-standard: current version documented in CHANGELOG.md
 	@sh scripts/verify-changelog.sh
 
+secret-scan-staged:  ## SH-065 fleet-standard: gitleaks scan of staged content
+	@command -v gitleaks >/dev/null 2>&1 || { echo "secret-scan-staged: gitleaks not installed — https://github.com/gitleaks/gitleaks#installing"; exit 1; }
+	@gitleaks git . --staged --redact --no-banner
+
+verify-traceability:  ## SH-013 fleet-standard: CAPs ↔ test ↔ story links
+	@sh scripts/verify-traceability.sh
+
+verify-index-status:  ## SH-056 fleet-standard: INDEX row status == story frontmatter
+	@sh scripts/verify-index-status.sh
+
+check-docs: verify-traceability verify-index-status verify-changelog  ## SH-055 fleet docs gate
+
 smoke: test  ## 5-min post-merge smoke alias
 
 release-artifacts:  ## no-op — EAS produces artifacts out-of-band
 	@true
 
-ci-branch: build test verify-changelog  ## 5-min PR gate (tsc + lint + changelog)
+ci-branch: build test check-docs  ## 5-min PR gate (tsc + lint + docs chain)
 
 ci-patch: smoke  ## post-merge smoke
 
