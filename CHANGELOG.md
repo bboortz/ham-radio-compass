@@ -11,7 +11,7 @@ history, not from per-change records kept at the time.
 ### Added
 
 - `scripts/verify-changelog.sh` (SH-063 fleet-standard) + `make
-  verify-changelog` target, wired into `PUSH_STEPS` and `ci-branch`, so
+verify-changelog` target, wired into `PUSH_STEPS` and `ci-branch`, so
   pushes and PR CI assert the current `package.json` version is documented
   here.
 
