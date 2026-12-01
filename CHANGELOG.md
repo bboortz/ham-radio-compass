@@ -10,6 +10,14 @@ history, not from per-change records kept at the time.
 
 ### Added
 
+- Dev-cycle docs chain (HRC-001): `docs/specs/CAPABILITIES.md`,
+  `docs/stories/INDEX.md` + `docs/stories/HRC-001-dev-cycle-contract.md`,
+  `docs/plan/HRC-001-dev-cycle-contract-plan.md`, and vendored
+  `scripts/verify-traceability.sh` + `scripts/verify-index-status.sh` (fleet
+  SH-013/SH-056 canonical implementations).
+- `make check-docs` aggregate gate (`verify-traceability verify-index-status
+verify-changelog`), wired into `PUSH_STEPS` and `ci-branch`.
+- `make secret-scan-staged` (gitleaks staged scan) added to the commit tier.
 - `scripts/verify-changelog.sh` (SH-063 fleet-standard) + `make
 verify-changelog` target, wired into `PUSH_STEPS` and `ci-branch`, so
   pushes and PR CI assert the current `package.json` version is documented

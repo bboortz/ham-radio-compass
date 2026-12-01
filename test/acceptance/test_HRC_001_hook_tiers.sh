@@ -1,12 +1,15 @@
 #!/bin/sh
-# test_HRC_001_hook_tiers.sh — hook-commit + hook-push fleet-tier wrappers (SH-042)
-# Fleet story: shepherd/docs/stories/SH-042-hook-tiers.md
-# Fleet plan:  shepherd/docs/plan/SH-042-hook-tiers-plan.md
-# CAPs:        dev-cycle.tier.hook-commit, dev-cycle.tier.hook-push
+# test_HRC_001_hook_tiers.sh — hook-commit + hook-push fleet-tier wrappers
+# (SH-042; converged to the SH-064/065/066 contract by HRC-001).
+# Story: docs/stories/HRC-001-dev-cycle-contract.md
+# CAPs:  dev-cycle.tier.hook-commit, dev-cycle.tier.hook-push,
+#        dev-cycle.tier.check-docs, dev-cycle.verify-traceability,
+#        dev-cycle.verify-index-status
 #
-# HRC mapping (per v3 Layer 3):
-#   COMMIT_STEPS = prettier-check        (new target; invokes `npx prettier . --check`)
-#   PUSH_STEPS   = check                 (alias for `npm run check` = tsc + eslint)
+# HRC mapping (SH-064/065/066 contract):
+#   COMMIT_STEPS = prettier-check secret-scan-staged
+#   PUSH_STEPS   = check check-docs
+#   check-docs   = verify-traceability verify-index-status verify-changelog
 
 set -u
 pass=0; fail=0
@@ -43,6 +46,23 @@ assert_grep "--check"        make -n hook-commit
 # ----- Scenario 4 — hook-push dry-run invokes the push steps --------------
 # HRC PUSH_STEPS = check → expands to `npm run check`.
 assert_grep "npm run check"  make -n hook-push
+
+# ----- Scenario 5 — SH-064/065/066 contract members ----------------------
+# Commit tier adds the staged secret scan; it must NOT drag in tsc/eslint.
+assert_grep "--staged"            make -n hook-commit
+if make -n hook-commit 2>&1 | grep -Fq "npm run check"; then
+  fail=$((fail + 1)); echo "FAIL hook-commit must not run 'npm run check'"
+else pass=$((pass + 1)); fi
+# Push tier + check-docs run the three fleet docs gates.
+assert_grep "verify-traceability.sh"  make -n hook-push
+assert_grep "verify-index-status.sh"  make -n hook-push
+assert_grep "verify-changelog.sh"     make -n hook-push
+assert_grep "verify-traceability.sh"  make -n check-docs
+assert_grep "verify-index-status.sh"  make -n check-docs
+assert_grep "verify-changelog.sh"     make -n check-docs
+# Vendored scripts present + executable.
+assert_rc 0 test -x scripts/verify-traceability.sh
+assert_rc 0 test -x scripts/verify-index-status.sh
 
 # ---------------------------------------------------------------------------
 echo "pass=$pass fail=$fail"
