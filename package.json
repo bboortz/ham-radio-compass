@@ -1,6 +1,6 @@
 {
   "name": "ham-radio-compass",
-  "version": "1.1.11",
+  "version": "1.1.12",
   "main": "index.ts",
   "type": "module",
   "scripts": {
@@ -42,6 +42,13 @@
     "brace-expansion": "1.1.21",
     "compression": "1.8.2",
     "cross-spawn": "7.1.2",
-    "postcss": "8.5.23"
+    "postcss": "8.5.23",
+    "ws": "^8.23.0",
+    "glob": "^14.0.6",
+    "minimatch": "^11.0.8",
+    "ts-deepmerge": "^8.0.0",
+    "uuid": "^11.1.1",
+    "diff": "^8.0.3",
+    "node-forge": "^1.4.4"
   }
 }

@@ -27,6 +27,15 @@ verify-changelog` target, wired into `PUSH_STEPS` and `ci-branch`, so
 
 - 2026-12-01: repin shepherd reusable workflows to v0.13.6-rc8 (a115904).
 
+### Security
+
+- 2026-12-01: resolved 9 open Dependabot alerts on transitive npm deps by
+  pinning `overrides` in `package.json` and regenerating
+  `package-lock.json`: `ws` >= 8.23.0 (high), `glob` >= 14.0.6 (moderate),
+  `minimatch` >= 11.0.8 (moderate), `ts-deepmerge` >= 8.0.0 (moderate),
+  `uuid` >= 11.1.1 (moderate), `diff` >= 8.0.3 (low), `node-forge` >= 1.4.4
+  (low). `npm audit` now reports 0 vulnerabilities.
+
 ## [v1.1.10]
 
 ### Security
