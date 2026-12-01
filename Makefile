@@ -8,7 +8,7 @@
 #   ci-branch  ≤ 5 min   ci-patch ≤ 5 min   ci-release ≤ 15 min   ci-nightly ∞
 
 .PHONY: build test test-affected smoke release-artifacts \
-        prettier-check hook-commit hook-push check \
+        prettier-check hook-commit hook-push check verify-changelog \
         ci-branch ci-patch ci-release ci-release-promote ci-nightly
 
 build:  ## tsc + lint (no bundled artifact — EAS owns the device builds)
@@ -31,7 +31,7 @@ prettier-check:  ## SH-042 — prettier format check (commit-stage step)
 # docs/plan/IDEAS-dev-workflow-contract-v3.md for the fleet mapping.
 # ---------------------------------------------------------------------------
 COMMIT_STEPS ?= prettier-check
-PUSH_STEPS   ?= check
+PUSH_STEPS   ?= check verify-changelog
 
 hook-commit: $(COMMIT_STEPS)
 hook-push:   $(PUSH_STEPS)
@@ -39,12 +39,15 @@ hook-push:   $(PUSH_STEPS)
 check:  ## alias for `npm run check` (tsc + eslint) — used by PUSH_STEPS
 	npm run check
 
+verify-changelog:  ## SH-063 fleet-standard: current version documented in CHANGELOG.md
+	@sh scripts/verify-changelog.sh
+
 smoke: test  ## 5-min post-merge smoke alias
 
 release-artifacts:  ## no-op — EAS produces artifacts out-of-band
 	@true
 
-ci-branch: build test  ## 5-min PR gate (tsc + lint)
+ci-branch: build test verify-changelog  ## 5-min PR gate (tsc + lint + changelog)
 
 ci-patch: smoke  ## post-merge smoke
 

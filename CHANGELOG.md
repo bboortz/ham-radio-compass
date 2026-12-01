@@ -1,0 +1,82 @@
+# Changelog
+
+All notable changes to this project are documented in this file.
+Format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
+This file was seeded retroactively from git history (no `docs/stories/` exist
+in this repo to source from); earlier releases are summarized from commit
+history, not from per-change records kept at the time.
+
+## [Unreleased]
+
+### Added
+
+- `scripts/verify-changelog.sh` (SH-063 fleet-standard) + `make
+  verify-changelog` target, wired into `PUSH_STEPS` and `ci-branch`, so
+  pushes and PR CI assert the current `package.json` version is documented
+  here.
+
+## [v1.1.10]
+
+### Security
+
+- Bumped `cross-spawn` 7.0.6 -> 7.1.2, clearing a CRITICAL advisory
+  (`fix/cross-spawn-critical-2026-12`, #132).
+- Bumped stale `overrides` security pins to clear the cross-spawn CRITICAL
+  and remaining HIGH advisories (`845381e`).
+- `npm audit fix` pass closing 15/19 HIGH Dependabot alerts on transitive
+  deps (`fix/deps-security-audit-2026-12`, #129).
+
+### Changed
+
+- Routine Dependabot dependency bumps (`@babel/core`, `eslint-config-prettier`,
+  `@typescript-eslint/*`, `@types/react`, `expo-sensors`, `eas-cli`, `js-yaml`,
+  `browserslist`, `@xmldom/xmldom`, `undici`, GitHub Actions `checkout`/
+  `setup-node`) and several `shepherd-poc` automated dependency-fix commits.
+- Re-pinned the shepherd reusable-workflow caller multiple times
+  (v0.12.0-rc1 -> v0.13.6-rc2/rc3/rc4) as the shepherd fleet contract evolved.
+
+## [v1.1.8] and earlier (summary)
+
+### Added
+
+- Adopted the shepherd dev-cycle contract (SH-018): `Makefile` contract
+  targets (`build`, `test`, `hook-commit`, `hook-push`, `check`, `ci-branch`,
+  `ci-patch`, `ci-release`, `ci-nightly`) aliasing the existing npm scripts
+  (`npm run check` = `tsc --noEmit` + eslint), since HRC has no unit-test
+  harness (#93).
+- `feat(SH-042)`: added `hook-commit` / `hook-push` fleet-tier wrappers with
+  `COMMIT_STEPS`/`PUSH_STEPS` (`prettier-check` / `check`) (#103).
+- `.husky/pre-push` gate running `make check` (SH-033, #95).
+- Gated `dev -> main` promotion workflow (`ci-release-promote`): fast-forward
+  merge + `v<package.json.version>` tag (`feat/release-workflow`, #57).
+- Migrated to the `bboortz/shepherd` reusable GitHub Actions workflow
+  (SH-007/009/011), including dev-branch parity and pulling Shepherd's pilot
+  gates (#44, #46, #54).
+- Onboarded as a Shepherd PoC pilot repo, including the hybrid
+  agent-bumps-manifest / script-regenerates-lockfile dependency-fix flow
+  (#5, #8).
+- Adopted the SH-059 gitleaks secret-scan pre-commit hook, later fixed for
+  the `gitleaks-system` `pass_filenames` footgun (#116, #118).
+- SHA-pinned all workflow `uses:` refs (SH-030, #94).
+
+### Fixed
+
+- Pinned `form-data` to 4.0.4 via `overrides` (#81, issue #80).
+- Granted `issues:write` to the shepherd caller workflow to match the
+  reusable workflow's requirements (#79).
+
+### Security / Changed
+
+- Many rounds of shepherd reusable-workflow re-pins
+  (`404eafa`, `af904e2`, `d60e728`, `0.12.0-rc1`, `v0.13.6-rc2/rc3/rc4`) and
+  routine Dependabot dependency bumps across the 1.1.x line, each promoted
+  dev -> main with a matching `chore: bump version` release commit
+  (e.g. 1.1.5 -> 1.1.6, 1.1.6 -> 1.1.7, 1.1.7 -> 1.1.8).
+
+## [v1.1.0] - 2025-07-10
+
+Initial tagged releases of the app.
+
+## [v1.0.0] - 2025-07-10
+
+First tagged release.
