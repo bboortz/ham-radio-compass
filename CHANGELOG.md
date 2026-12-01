@@ -23,6 +23,10 @@ verify-changelog` target, wired into `PUSH_STEPS` and `ci-branch`, so
   pushes and PR CI assert the current `package.json` version is documented
   here.
 
+### Changed
+
+- 2026-12-01: repin shepherd reusable workflows to v0.13.6-rc8 (a115904).
+
 ## [v1.1.10]
 
 ### Security
