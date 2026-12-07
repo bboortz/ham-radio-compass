@@ -26,6 +26,7 @@ verify-changelog` target, wired into `PUSH_STEPS` and `ci-branch`, so
 ### Changed
 
 - 2026-12-01: repin shepherd reusable workflows to v0.13.6-rc8 (a115904).
+- 2026-12-07: repin shepherd reusable workflows to v0.13.6-rc10 (cfc330b).
 - 2026-12-07: bump version 1.1.12 → 1.1.13 so `ci-release` can promote the
   post-v1.1.12 `dev` commits (v1.1.12 was already tagged; re-tagging failed —
   #145).
