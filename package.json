@@ -14,7 +14,7 @@
     "prepare": "husky install"
   },
   "dependencies": {
-    "eas-cli": "^28.0.0",
+    "eas-cli": "^28.1.1",
     "expo": "~53.0.17",
     "expo-location": "~58.0.24",
     "expo-sensors": "~58.0.5",
