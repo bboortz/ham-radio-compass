@@ -86,7 +86,8 @@ export default function App() {
     return '';
   };
 
-  // ✅ Correct Maidenhead Grid Locator Calculation
+  // Maidenhead locator, 8 chars: field, square, subsquare, extended square.
+  // Subsquare = 5' lon x 2.5' lat; extended square splits it 10x10.
   const latLonToMaiden8 = (lat: number, lon: number): string => {
     lon += 180;
     lat += 90;
@@ -103,8 +104,8 @@ export default function App() {
     const lonSub = Math.floor(((lon % 2) / 2) * 24);
     const latSub = Math.floor((lat % 1) * 24);
 
-    const lonExt = Math.floor((((lon * 60) % 2) * 60) / 5); // 0–9
-    const latExt = Math.floor((((lat * 60) % 2.5) * 60) / 5); // 0–9
+    const lonExt = Math.floor(((lon * 60) % 5) * 2); // 0.5' steps, 0–9
+    const latExt = Math.floor(((lat * 60) % 2.5) * 4); // 0.25' steps, 0–9
 
     return (
       A[lonField] +

@@ -7,13 +7,16 @@
 # Budgets (SH-014):
 #   ci-branch  ≤ 5 min   ci-patch ≤ 5 min   ci-release ≤ 15 min   ci-nightly ∞
 
-.PHONY: build test test-affected smoke release-artifacts \
+.PHONY: build bundle test test-affected smoke release-artifacts \
         prettier-check hook-commit hook-push check verify-changelog \
         secret-scan-staged check-docs verify-traceability verify-index-status \
         ci-branch ci-patch ci-release ci-release-promote ci-nightly
 
-build:  ## tsc + lint (no bundled artifact — EAS owns the device builds)
+build:  ## tsc + lint (EAS owns the device builds; `bundle` proves the JS builds)
 	npm run check
+
+bundle:  ## HRC-002 — build the Android and iOS JS bundles, as EAS does
+	npm run bundle
 
 test:  ## no unit-test harness today; `check` stands in (SH-018)
 	npm run check
@@ -60,7 +63,7 @@ smoke: test  ## 5-min post-merge smoke alias
 release-artifacts:  ## no-op — EAS produces artifacts out-of-band
 	@true
 
-ci-branch: build test check-docs  ## 5-min PR gate (tsc + lint + docs chain)
+ci-branch: build test bundle check-docs  ## 5-min PR gate (tsc + lint + bundles + docs chain)
 
 ci-patch: smoke  ## post-merge smoke
 

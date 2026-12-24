@@ -10,6 +10,9 @@ history, not from per-change records kept at the time.
 
 ### Added
 
+- Bundle gate (HRC-002): `make ci-branch` builds the Android and iOS JS bundles, so a dependency update that breaks
+  the build fails its PR.
+- `CLAUDE.md`: commands, layout, workflow and gotchas for Claude Code sessions.
 - Dev-cycle docs chain (HRC-001): `docs/specs/CAPABILITIES.md`,
   `docs/stories/INDEX.md` + `docs/stories/HRC-001-dev-cycle-contract.md`,
   `docs/plan/HRC-001-dev-cycle-contract-plan.md`, and vendored
@@ -25,8 +28,16 @@ verify-changelog` target, wired into `PUSH_STEPS` and `ci-branch`, so
 
 ### Changed
 
+- Expo SDK 53 → 59 (HRC-002), with `expo-location`, `expo-sensors`, `expo-status-bar`, React 19.3.0, TypeScript 6.0 and
+  Babel 7.29 at the versions SDK 59 expects. `app.json` drops `newArchEnabled` and `edgeToEdgeEnabled`, which are always
+  on now, and sets the splash screen through the `expo-splash-screen` plugin.
 - 2026-12-01: repin shepherd reusable workflows to v0.13.6-rc8 (a115904).
 - 2026-12-07: repin shepherd reusable workflows to v0.13.6-rc10 (cfc330b).
+- 2026-12-24: repin shepherd reusable workflows to v0.13.6-rc11 (8c6cbd9).
+- 2026-12-24: repin shepherd reusable workflows to v0.13.6-rc12 (7d8db30).
+  From this version on, the pin also selects shepherd's scripts.
+- 2026-12-24: bump version 1.1.13 → 1.1.14 so `ci-release` can promote `dev`
+  (v1.1.13 is already tagged).
 - 2026-12-07: bump version 1.1.12 → 1.1.13 so `ci-release` can promote the
   post-v1.1.12 `dev` commits (v1.1.12 was already tagged; re-tagging failed —
   #145).
@@ -44,6 +55,15 @@ verify-changelog` target, wired into `PUSH_STEPS` and `ci-branch`, so
   `minimatch` >= 11.0.8 (moderate), `ts-deepmerge` >= 8.0.0 (moderate),
   `uuid` >= 11.1.1 (moderate), `diff` >= 8.0.3 (low), `node-forge` >= 1.4.4
   (low). `npm audit` now reports 0 vulnerabilities.
+
+### Fixed
+
+- The app can be built again. React Native 0.88+ and Expo 58 packages next to Expo SDK 53 broke Metro
+  (`ERR_PACKAGE_PATH_NOT_EXPORTED`); v1.1.13 and v1.1.14 are affected.
+- Grid locator: the extended square (characters 7–8) used the wrong cell size,
+  so the last two digits were wrong for most positions and could exceed 9,
+  producing a 9-character locator (e.g. New York gave `FN20xr193`). Now
+  0.5′ lon × 0.25′ lat steps, 0–9 each.
 
 ## [v1.1.10]
 
