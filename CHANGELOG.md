@@ -57,6 +57,9 @@ verify-changelog` target, wired into `PUSH_STEPS` and `ci-branch`, so
   so the last two digits were wrong for most positions and could exceed 9,
   producing a 9-character locator (e.g. New York gave `FN20xr193`). Now
   0.5′ lon × 0.25′ lat steps, 0–9 each.
+- "Update Time" always showed ≈0 ms: it timed four string slices inside the
+  location callback. Renamed to "Fix Latency" and now shows how old the GPS
+  fix is when the app receives it (`Date.now() - pos.timestamp`).
 
 ## [v1.1.10]
 

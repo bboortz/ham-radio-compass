@@ -9,7 +9,7 @@ export default function App() {
     useState<Location.LocationObjectCoords | null>(null);
   const [gridLocator, setGridLocator] = useState<string | null>(null);
   const [lastUpdate, setLastUpdate] = useState<Date | null>(null);
-  const [updateTime, setUpdateTime] = useState<number | null>(null);
+  const [fixLatency, setFixLatency] = useState<number | null>(null);
   const [locationError, setLocationError] = useState<string | null>(null);
 
   // Compass heading
@@ -39,7 +39,6 @@ export default function App() {
           distanceInterval: 5,
         },
         (pos) => {
-          const t0 = Date.now();
           const { coords } = pos;
 
           const maiden = latLonToMaiden8(coords.latitude, coords.longitude);
@@ -52,7 +51,8 @@ export default function App() {
           setLocation(coords);
           setGridLocator(formatted);
           setLastUpdate(new Date(pos.timestamp));
-          setUpdateTime(Date.now() - t0);
+          // How old the fix is when it reaches us (pos.timestamp = fix time).
+          setFixLatency(Math.max(0, Date.now() - pos.timestamp));
         },
       );
     };
@@ -148,7 +148,7 @@ export default function App() {
           <Text style={styles.info}>
             Last Update: {lastUpdate?.toLocaleTimeString()}
           </Text>
-          <Text style={styles.info}>Update Time: {updateTime ?? '?'} ms</Text>
+          <Text style={styles.info}>Fix Latency: {fixLatency ?? '?'} ms</Text>
           <Text style={styles.info}>
             Accuracy: ±{location.accuracy?.toFixed(1)} m
           </Text>
