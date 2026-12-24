@@ -45,6 +45,12 @@ verify-changelog` target, wired into `PUSH_STEPS` and `ci-branch`, so
   `uuid` >= 11.1.1 (moderate), `diff` >= 8.0.3 (low), `node-forge` >= 1.4.4
   (low). `npm audit` now reports 0 vulnerabilities.
 
+### Fixed
+
+- "Update Time" always showed ≈0 ms: it timed four string slices inside the
+  location callback. Renamed to "Fix Latency" and now shows how old the GPS
+  fix is when the app receives it (`Date.now() - pos.timestamp`).
+
 ## [v1.1.10]
 
 ### Security
