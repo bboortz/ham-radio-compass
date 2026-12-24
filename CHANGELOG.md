@@ -10,6 +10,8 @@ history, not from per-change records kept at the time.
 
 ### Added
 
+- Bundle gate (HRC-002): `make ci-branch` builds the Android and iOS JS bundles, so a dependency update that breaks
+  the build fails its PR.
 - `CLAUDE.md`: commands, layout, workflow and gotchas for Claude Code sessions.
 - Dev-cycle docs chain (HRC-001): `docs/specs/CAPABILITIES.md`,
   `docs/stories/INDEX.md` + `docs/stories/HRC-001-dev-cycle-contract.md`,
@@ -26,6 +28,9 @@ verify-changelog` target, wired into `PUSH_STEPS` and `ci-branch`, so
 
 ### Changed
 
+- Expo SDK 53 → 59 (HRC-002), with `expo-location`, `expo-sensors`, `expo-status-bar`, React 19.3.0, TypeScript 6.0 and
+  Babel 7.29 at the versions SDK 59 expects. `app.json` drops `newArchEnabled` and `edgeToEdgeEnabled`, which are always
+  on now, and sets the splash screen through the `expo-splash-screen` plugin.
 - 2026-12-01: repin shepherd reusable workflows to v0.13.6-rc8 (a115904).
 - 2026-12-07: repin shepherd reusable workflows to v0.13.6-rc10 (cfc330b).
 - 2026-12-24: repin shepherd reusable workflows to v0.13.6-rc11 (8c6cbd9).
@@ -53,6 +58,8 @@ verify-changelog` target, wired into `PUSH_STEPS` and `ci-branch`, so
 
 ### Fixed
 
+- The app can be built again. React Native 0.88+ and Expo 58 packages next to Expo SDK 53 broke Metro
+  (`ERR_PACKAGE_PATH_NOT_EXPORTED`); v1.1.13 and v1.1.14 are affected.
 - Grid locator: the extended square (characters 7–8) used the wrong cell size,
   so the last two digits were wrong for most positions and could exceed 9,
   producing a 9-character locator (e.g. New York gave `FN20xr193`). Now

@@ -9,13 +9,15 @@ Expo / React Native app for radio amateurs: compass heading from the magnetomete
 npm ci                # install; .npmrc sets legacy-peer-deps on purpose
 make check            # eslint + tsc --noEmit
 make prettier-check   # formatting; fix with `npm run format`
+make bundle           # build the Android and iOS JS bundles
 make check-docs       # story, capability and changelog links
 make ci-branch        # everything the PR gate runs
 npm start             # Expo dev server
 ```
 
-There is no unit-test suite: `make test` is lint plus typecheck. A green CI run does **not** prove that the app
-bundles or runs on a device. Say so in the PR when a change affects runtime behaviour.
+There is no unit-test suite: `make test` is lint plus typecheck. CI also builds the JS bundles, but a green run does
+**not** prove that the native build works or that the app runs on a device. Say so in the PR when a change affects
+runtime behaviour.
 
 ## Layout
 
@@ -37,7 +39,7 @@ test/acceptance/          shell tests for the dev-cycle contract
 ## Gotchas
 
 - **Expo SDK, React Native and `expo-*` packages move together.** Do not take a single major bump because CI is
-  green: CI does not build the bundle. Major upgrades are the owner's decision.
+  green; run `npx expo install --check` for the matching versions. Major upgrades are the owner's decision.
 - **`overrides` in `package.json` are security pins.** Do not remove or lower one without checking its advisory in
   `CHANGELOG.md`.
 - **Prettier checks Markdown too**, so run `npm run format` after editing docs.
