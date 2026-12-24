@@ -1,7 +1,7 @@
 ---
 id: HRC-002
 slug: expo-59-bundle-gate
-status: in-progress
+status: shipped
 created: 2026-12-24
 owner: @benni
 ---
