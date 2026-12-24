@@ -10,6 +10,7 @@ history, not from per-change records kept at the time.
 
 ### Added
 
+- `CLAUDE.md`: commands, layout, workflow and gotchas for Claude Code sessions.
 - Dev-cycle docs chain (HRC-001): `docs/specs/CAPABILITIES.md`,
   `docs/stories/INDEX.md` + `docs/stories/HRC-001-dev-cycle-contract.md`,
   `docs/plan/HRC-001-dev-cycle-contract-plan.md`, and vendored
@@ -27,6 +28,11 @@ verify-changelog` target, wired into `PUSH_STEPS` and `ci-branch`, so
 
 - 2026-12-01: repin shepherd reusable workflows to v0.13.6-rc8 (a115904).
 - 2026-12-07: repin shepherd reusable workflows to v0.13.6-rc10 (cfc330b).
+- 2026-12-24: repin shepherd reusable workflows to v0.13.6-rc11 (8c6cbd9).
+- 2026-12-24: repin shepherd reusable workflows to v0.13.6-rc12 (7d8db30).
+  From this version on, the pin also selects shepherd's scripts.
+- 2026-12-24: bump version 1.1.13 → 1.1.14 so `ci-release` can promote `dev`
+  (v1.1.13 is already tagged).
 - 2026-12-07: bump version 1.1.12 → 1.1.13 so `ci-release` can promote the
   post-v1.1.12 `dev` commits (v1.1.12 was already tagged; re-tagging failed —
   #145).
@@ -47,6 +53,10 @@ verify-changelog` target, wired into `PUSH_STEPS` and `ci-branch`, so
 
 ### Fixed
 
+- Grid locator: the extended square (characters 7–8) used the wrong cell size,
+  so the last two digits were wrong for most positions and could exceed 9,
+  producing a 9-character locator (e.g. New York gave `FN20xr193`). Now
+  0.5′ lon × 0.25′ lat steps, 0–9 each.
 - "Update Time" always showed ≈0 ms: it timed four string slices inside the
   location callback. Renamed to "Fix Latency" and now shows how old the GPS
   fix is when the app receives it (`Date.now() - pos.timestamp`).
