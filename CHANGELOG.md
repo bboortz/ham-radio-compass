@@ -10,6 +10,7 @@ history, not from per-change records kept at the time.
 
 ### Added
 
+- `CLAUDE.md`: commands, layout, workflow and gotchas for Claude Code sessions.
 - Dev-cycle docs chain (HRC-001): `docs/specs/CAPABILITIES.md`,
   `docs/stories/INDEX.md` + `docs/stories/HRC-001-dev-cycle-contract.md`,
   `docs/plan/HRC-001-dev-cycle-contract-plan.md`, and vendored
