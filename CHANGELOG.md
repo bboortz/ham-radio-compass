@@ -45,6 +45,13 @@ verify-changelog` target, wired into `PUSH_STEPS` and `ci-branch`, so
   `uuid` >= 11.1.1 (moderate), `diff` >= 8.0.3 (low), `node-forge` >= 1.4.4
   (low). `npm audit` now reports 0 vulnerabilities.
 
+### Fixed
+
+- Grid locator: the extended square (characters 7–8) used the wrong cell size,
+  so the last two digits were wrong for most positions and could exceed 9,
+  producing a 9-character locator (e.g. New York gave `FN20xr193`). Now
+  0.5′ lon × 0.25′ lat steps, 0–9 each.
+
 ## [v1.1.10]
 
 ### Security
