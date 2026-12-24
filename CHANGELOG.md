@@ -29,6 +29,8 @@ verify-changelog` target, wired into `PUSH_STEPS` and `ci-branch`, so
 - 2026-12-01: repin shepherd reusable workflows to v0.13.6-rc8 (a115904).
 - 2026-12-07: repin shepherd reusable workflows to v0.13.6-rc10 (cfc330b).
 - 2026-12-24: repin shepherd reusable workflows to v0.13.6-rc11 (8c6cbd9).
+- 2026-12-24: repin shepherd reusable workflows to v0.13.6-rc12 (7d8db30).
+  From this version on, the pin also selects shepherd's scripts.
 - 2026-12-24: bump version 1.1.13 → 1.1.14 so `ci-release` can promote `dev`
   (v1.1.13 is already tagged).
 - 2026-12-07: bump version 1.1.12 → 1.1.13 so `ci-release` can promote the
