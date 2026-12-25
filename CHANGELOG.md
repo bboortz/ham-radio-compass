@@ -47,6 +47,8 @@ verify-changelog` target, wired into `PUSH_STEPS` and `ci-branch`, so
   #145).
 - 2026-12-07: CI workflows move from Node 18 (EOL) to Node 22; expo >= 58
   requires Node >= 20 (`util.styleText`), which broke `ci-branch` on #151.
+- `eas.json`: drop the `EXAMPLE_ENV: "example value"` that the EAS template set on every build profile. Nothing
+  reads it.
 
 ### Security
 
