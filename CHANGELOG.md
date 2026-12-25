@@ -61,6 +61,12 @@ verify-changelog` target, wired into `PUSH_STEPS` and `ci-branch`, so
   `minimatch` >= 11.0.8 (moderate), `ts-deepmerge` >= 8.0.0 (moderate),
   `uuid` >= 11.1.1 (moderate), `diff` >= 8.0.3 (low), `node-forge` >= 1.4.4
   (low). `npm audit` now reports 0 vulnerabilities.
+- `shepherd-gates.yml` `resolve-pr`: PR label names and event fields now reach the
+  script through `env:` instead of `${{ }}` pasted into `run:`, so a label name
+  containing a quote can no longer inject shell into a job that holds the workflow
+  token. The label check is now an exact match (a `not-shepherd-agent` label no
+  longer counts), and the job runs with `pull-requests: read` only. Synced from
+  bboortz/shepherd#98.
 
 ### Fixed
 
