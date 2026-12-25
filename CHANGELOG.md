@@ -72,6 +72,11 @@ verify-changelog` target, wired into `PUSH_STEPS` and `ci-branch`, so
   location callback. Renamed to "Fix Latency" and now shows how old the GPS
   fix is when the app receives it (`Date.now() - pos.timestamp`).
 
+### Removed
+
+- `expo-status-bar` dependency. Nothing imports it: `App.tsx` never renders `<StatusBar>`, and no `app.json` plugin
+  names it. It was left over from the Expo template.
+
 ## [v1.1.10]
 
 ### Security

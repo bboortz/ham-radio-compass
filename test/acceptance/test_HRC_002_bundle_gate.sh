@@ -21,7 +21,7 @@ done
 major() { sed -n "s/^ *\"$1\": \"[~^]*\([0-9]*\)\..*/\1/p" package.json; }
 sdk=$(major expo)
 [ -n "$sdk" ] && ok || no "no expo version found"
-for p in expo-location expo-sensors expo-splash-screen expo-status-bar; do
+for p in expo-location expo-sensors expo-splash-screen; do
   [ "$(major "$p")" = "$sdk" ] && ok || no "$p is on major '$(major "$p")', expo on '$sdk'"
 done
 
