@@ -5,9 +5,6 @@
   },
   "build": {
     "base": {
-      "env": {
-        "EXAMPLE_ENV": "example value"
-      },
       "android": {
         "image": "latest",
         "env": {
