@@ -41,6 +41,7 @@ verify-changelog` target, wired into `PUSH_STEPS` and `ci-branch`, so
 - 2026-12-25: repin shepherd reusable workflows to v0.13.6-rc14 (af454e3).
   The auto-merge gates now judge an agent PR from trusted data: only version changes of npm packages
   already in use can merge on their own, everything else needs a human (bboortz/shepherd#99).
+- 2026-12-25: bump version 1.1.15 → 1.1.16.
 - 2026-12-24: bump version 1.1.14 → 1.1.15, the first release since the Expo
   upgrade. v1.1.13 and v1.1.14 cannot be built.
 - 2026-12-24: bump version 1.1.13 → 1.1.14 so `ci-release` can promote `dev`
