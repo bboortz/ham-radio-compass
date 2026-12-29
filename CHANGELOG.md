@@ -56,6 +56,12 @@ verify-changelog` target, wired into `PUSH_STEPS` and `ci-branch`, so
 
 ### Security
 
+- 2026-12-29: raise the `node-forge` override from `^1.4.4` to `^1.5.0`
+  (GHSA-9qhm-wq3j-j774 high, GHSA-cr65-7wx4-q5vw low, GHSA-8vcw-c7rf-mfwq low),
+  and pin `semver` to `^7.8.6` under `eas-cli` and `@expo/eas-json`, which pin
+  7.5.x exactly (GHSA-rfgr-cjwv-66j6, moderate). `npm audit` reports 0
+  vulnerabilities.
+
 - 2026-12-05: bump `tar` 8.0.0 → 8.0.2 (GHSA-7c32-79xj-j3jp, #144); ships to
   `main` with v1.1.13.
 

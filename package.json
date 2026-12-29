@@ -50,6 +50,12 @@
     "ts-deepmerge": "^8.0.0",
     "uuid": "^11.1.1",
     "diff": "^8.0.3",
-    "node-forge": "^1.4.4"
+    "node-forge": "^1.5.0",
+    "eas-cli": {
+      "semver": "^7.8.6"
+    },
+    "@expo/eas-json": {
+      "semver": "^7.8.6"
+    }
   }
 }
