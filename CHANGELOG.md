@@ -56,6 +56,10 @@ verify-changelog` target, wired into `PUSH_STEPS` and `ci-branch`, so
 
 ### Security
 
+- 2026-12-29: raise the `node-forge` override to `^1.5.0` (GHSA-9qhm-wq3j-j774, high, plus two low alerts; resolves
+  1.6.0) and add a `semver@^7` override to `^7.8.6` (GHSA-rfgr-cjwv-66j6, ReDoS, moderate). Both transitive via the
+  Expo/EAS tooling; semver 6.x is untouched. Clears Dependabot alerts #188, #190, #191 and #192.
+
 - 2026-12-05: bump `tar` 8.0.0 → 8.0.2 (GHSA-7c32-79xj-j3jp, #144); ships to
   `main` with v1.1.13.
 
