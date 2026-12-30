@@ -88,5 +88,5 @@ ci-release-promote:
 ci-release: ci-release-promote  ## FF dev → main + tag (SH-029); EAS deploys continue via eas-build.yml
 	@echo "ci-release: EAS device artifacts continue via .github/workflows/eas-build.yml"
 
-ci-nightly: build test secret-scan  ## slow lane — same as ci-branch for now; prettier check-only
+ci-nightly: build test  ## slow lane — same as ci-branch for now; prettier check-only
 	npx prettier . --check

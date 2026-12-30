@@ -49,6 +49,11 @@ jobs:
       - name: Run nightly slow lane
         run: make ci-nightly
 
+      # Own step, so that a red test above does not hide a finding (SH-075).
+      - name: Secret scan of the full history
+        if: ${{ !cancelled() }}
+        run: make secret-scan
+
       - name: Upload ci-timing.json
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
