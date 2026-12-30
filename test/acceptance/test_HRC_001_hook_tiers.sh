@@ -49,7 +49,7 @@ assert_grep "npm run check"  make -n hook-push
 
 # ----- Scenario 5 — SH-064/065/066 contract members ----------------------
 # Commit tier adds the staged secret scan; it must NOT drag in tsc/eslint.
-assert_grep "--staged"            make -n hook-commit
+assert_grep "secret-scan.sh staged" make -n hook-commit
 if make -n hook-commit 2>&1 | grep -Fq "npm run check"; then
   fail=$((fail + 1)); echo "FAIL hook-commit must not run 'npm run check'"
 else pass=$((pass + 1)); fi

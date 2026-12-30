@@ -8,6 +8,12 @@ history, not from per-change records kept at the time.
 
 ## [Unreleased]
 
+### Security
+
+- Secret gate from shepherd SH-075 (`scripts/secret-scan.sh`). The old pre-push hook ran `gitleaks --staged`, and nothing is
+  staged at push time, so a committed secret passed. Now every pushed commit and every commit of a PR is scanned, and the
+  nightly scans the full history, also when its tests fail. Shepherd is repinned to `v0.13.6-rc16`, whose fix agent may not edit the gate's files.
+
 ### Added
 
 - Bundle gate (HRC-002): `make ci-branch` builds the Android and iOS JS bundles, so a dependency update that breaks

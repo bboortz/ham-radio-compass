@@ -1,4 +1,18 @@
 #!/usr/bin/env sh
 . "$(dirname -- "$0")/_/husky.sh"
 
+# git passes the pushed refs on stdin: <local ref> <local sha> <remote ref> <remote sha>.
+# Same scan as the required PR check, which decides; this one only warns early.
+if command -v gitleaks >/dev/null 2>&1; then
+  if [ ! -t 0 ]; then
+    while read -r _ sha _; do
+      case $sha in
+        *[!0]*) scripts/secret-scan.sh range origin/dev "$sha" || exit 1 ;;
+      esac
+    done
+  fi
+else
+  echo "pre-push: secret scan skipped, gitleaks not installed (the PR check still scans)"
+fi
+
 make hook-push
