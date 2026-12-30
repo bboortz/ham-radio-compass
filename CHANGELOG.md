@@ -8,6 +8,14 @@ history, not from per-change records kept at the time.
 
 ## [Unreleased]
 
+### Security
+
+- Update of `scripts/secret-scan.sh`: it now refuses a `.gitleaks.toml` that has lost the built-in rules. Without
+  `useDefault = true` gitleaks has no rules, and every scan said "clean". Shepherd is repinned to `v0.13.6-rc17`.
+- Secret gate from shepherd SH-075 (`scripts/secret-scan.sh`). The old pre-push hook ran `gitleaks --staged`, and nothing is
+  staged at push time, so a committed secret passed. Now every pushed commit and every commit of a PR is scanned, and the
+  nightly scans the full history, also when its tests fail. Shepherd is repinned to `v0.13.6-rc16`, whose fix agent may not edit the gate's files.
+
 ### Added
 
 - Bundle gate (HRC-002): `make ci-branch` builds the Android and iOS JS bundles, so a dependency update that breaks
@@ -55,6 +63,15 @@ verify-changelog` target, wired into `PUSH_STEPS` and `ci-branch`, so
   reads it.
 
 ### Security
+
+- 2026-12-30: raise the exact `tar` override 8.0.5 → 8.2.3 (GHSA-q6pp-gp3x-fc7h, GHSA-qxp6-2fh7-hvwj and
+  GHSA-4fq2-59rh-c7cw, two high; plus GHSA-q375-c72j-q2hj, low, which needs >= 8.2.1). Lockfile-only refresh of
+  `minimatch` 11.0.10 → 11.0.31 inside the existing `^11.0.8` override (GHSA-p9q2-3w37-w9wr, moderate). Both are
+  transitive: `tar` via eas-cli, `minimatch` via eslint, glob and the Expo tooling. Clears Dependabot alerts #193, #194 and #195; `npm audit` reports 0.
+
+- 2026-12-29: raise the `node-forge` override to `^1.5.0` (GHSA-9qhm-wq3j-j774, high, plus two low alerts; resolves
+  1.6.0) and add a `semver@^7` override to `^7.8.6` (GHSA-rfgr-cjwv-66j6, ReDoS, moderate). Both transitive via the
+  Expo/EAS tooling; semver 6.x is untouched. Clears Dependabot alerts #188, #190, #191 and #192.
 
 - 2026-12-05: bump `tar` 8.0.0 → 8.0.2 (GHSA-7c32-79xj-j3jp, #144); ships to
   `main` with v1.1.13.

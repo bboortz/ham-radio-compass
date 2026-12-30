@@ -47,8 +47,11 @@ verify-changelog:  ## SH-063 fleet-standard: current version documented in CHANG
 	@sh scripts/verify-changelog.sh
 
 secret-scan-staged:  ## SH-065 fleet-standard: gitleaks scan of staged content
-	@command -v gitleaks >/dev/null 2>&1 || { echo "secret-scan-staged: gitleaks not installed — https://github.com/gitleaks/gitleaks#installing"; exit 1; }
-	@gitleaks git . --staged --redact --no-banner
+	@scripts/secret-scan.sh staged
+
+.PHONY: secret-scan
+secret-scan:  ## SH-075: gitleaks scan of the full history (nightly)
+	@scripts/secret-scan.sh full
 
 verify-traceability:  ## SH-013 fleet-standard: CAPs ↔ test ↔ story links
 	@sh scripts/verify-traceability.sh
