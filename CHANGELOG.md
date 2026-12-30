@@ -56,6 +56,11 @@ verify-changelog` target, wired into `PUSH_STEPS` and `ci-branch`, so
 
 ### Security
 
+- 2026-12-30: raise the exact `tar` override 8.0.5 → 8.2.3 (GHSA-q6pp-gp3x-fc7h, GHSA-qxp6-2fh7-hvwj and
+  GHSA-4fq2-59rh-c7cw, two high; plus GHSA-q375-c72j-q2hj, low, which needs >= 8.2.1). Lockfile-only refresh of
+  `minimatch` 11.0.10 → 11.0.31 inside the existing `^11.0.8` override (GHSA-p9q2-3w37-w9wr, moderate). Both are
+  transitive: `tar` via eas-cli, `minimatch` via eslint, glob and the Expo tooling. Clears Dependabot alerts #193, #194 and #195; `npm audit` reports 0.
+
 - 2026-12-29: raise the `node-forge` override to `^1.5.0` (GHSA-9qhm-wq3j-j774, high, plus two low alerts; resolves
   1.6.0) and add a `semver@^7` override to `^7.8.6` (GHSA-rfgr-cjwv-66j6, ReDoS, moderate). Both transitive via the
   Expo/EAS tooling; semver 6.x is untouched. Clears Dependabot alerts #188, #190, #191 and #192.
