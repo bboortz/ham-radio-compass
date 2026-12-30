@@ -91,6 +91,8 @@ verify-changelog` target, wired into `PUSH_STEPS` and `ci-branch`, so
 
 ### Fixed
 
+- `scripts/secret-scan.sh` no longer prints `tr: write error: Broken pipe` in CI and some hooks. The scan results were
+  right. Shepherd is repinned to `v0.13.6-rc18`.
 - The app can be built again. React Native 0.88+ and Expo 58 packages next to Expo SDK 53 broke Metro
   (`ERR_PACKAGE_PATH_NOT_EXPORTED`); v1.1.13 and v1.1.14 are affected.
 - Grid locator: the extended square (characters 7–8) used the wrong cell size,
