@@ -10,6 +10,9 @@ history, not from per-change records kept at the time.
 
 ### Security
 
+- The `ws` override is raised to `^8.23.2` and the `glob` override to `^15.0.5`. This closes GHSA-w7p6-25gg-jppr and
+  GHSA-rx28-c24h-x234 (`ws` < 8.23.2), and GHSA-ph72-6qx5-m2gq, GHSA-c2rc-mfgr-7g6v and GHSA-hp5p-9wvv-f553 (`glob`).
+  The last fix for GHSA-ph72 is in 15.0.5, so a `^14` override can't reach it.
 - Update of `scripts/secret-scan.sh`: it now refuses a `.gitleaks.toml` that has lost the built-in rules. Without
   `useDefault = true` gitleaks has no rules, and every scan said "clean". Shepherd is repinned to `v0.13.6-rc17`.
 - Secret gate from shepherd SH-075 (`scripts/secret-scan.sh`). The old pre-push hook ran `gitleaks --staged`, and nothing is
